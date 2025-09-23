@@ -1,0 +1,617 @@
+/*------------------------------------------------------------------
+[TABLE OF CONTENTS]
+
+1.  GLOBAL & FONT IMPORTS
+2.  GENERAL BODY & LAYOUT
+3.  NAVIGATION BAR
+4.  HERO SECTION
+5.  BUTTONS & FORMS
+6.  CARDS (Service, Product, Feature)
+7.  SECTION STYLES
+8.  MODALS (Login, Cart)
+9.  PAGE-SPECIFIC STYLES
+10. FLOATING WIDGETS
+11. UTILITIES & ANIMATIONS
+12. LIGHT MODE THEME
+13. RESPONSIVE DESIGN
+-------------------------------------------------------------------*/
+
+/* --- 1. GLOBAL & FONT IMPORTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --color-primary-dark: #121212;
+    --color-secondary-dark: #1a1a1a;
+    --color-card-dark: #1e1e1e;
+    --color-border-dark: #2a2a2a;
+    --color-text-dark: #e0e0e0;
+    --color-gold: #FFD700;
+    --color-gold-shadow: rgba(255, 215, 0, 0.6);
+    
+    --color-primary-light: #f8f9fa;
+    --color-card-light: #ffffff;
+    --color-border-light: #dee2e6;
+    --color-text-light: #212529;
+}
+
+/* --- 2. GENERAL BODY & LAYOUT --- */
+body {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-text-dark);
+    font-family: 'Poppins', sans-serif;
+    padding-top: 70px;
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+}
+
+/* --- 3. NAVIGATION BAR --- */
+.navbar {
+    border-bottom: 1px solid var(--color-border-dark);
+}
+
+.navbar-brand .fs-4 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+}
+
+.navbar .nav-link {
+    position: relative;
+    transition: color 0.2s;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+    color: var(--color-gold) !important;
+}
+
+/* --- 4. HERO SECTION --- */
+.hero-section {
+    min-height: calc(100vh - 70px);
+    background: url('../img/imagen21.jpg') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- 5. BUTTONS & FORMS --- */
+.custom-btn {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-text-light);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.custom-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.form-control, .form-select {
+    background-color: var(--color-card-dark);
+    color: var(--color-text-dark);
+    border: 1px solid var(--color-border-dark);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+    background-color: var(--color-card-dark);
+    color: var(--color-text-dark);
+}
+
+.form-label {
+    color: var(--color-text-dark);
+}
+
+.form-control.is-invalid {
+    border-color: #dc3545 !important;
+    background-image: none;
+}
+.form-select.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    opacity: 1;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(2);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    filter: invert(1) brightness(2);
+    opacity: 1;
+}
+
+.form-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e0e0e0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+}
+.form-select option {
+    color: var(--color-text-dark);
+    background-color: var(--color-card-dark);
+}
+
+
+/* --- 6. CARDS --- */
+.card {
+    background-color: var(--color-card-dark);
+    border: 1px solid var(--color-border-dark);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    border-radius: 0.5rem;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-gold);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    object-position: center;
+    padding: 15px;
+    background-color: #000;
+    border-top-left-radius: calc(0.5rem - 1px);
+    border-top-right-radius: calc(0.5rem - 1px);
+}
+
+.card p, .card .card-text, .card .small, .card h5, .card h6 {
+    color: var(--color-text-dark);
+}
+.card .text-muted {
+    color: var(--color-text-dark) !important;
+    opacity: 0.8;
+}
+
+.card .text-warning {
+    color: var(--color-gold) !important;
+}
+.card .text-success {
+    color: #198754 !important;
+}
+
+
+.service-card .card-body, .product-card .card-body, .feature-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card .card-body {
+    padding-bottom: 0;
+}
+
+.service-card .card-text, .product-card .card-text {
+    flex-grow: 1;
+}
+
+.service-card .btn, .product-card .btn, .product-card .card-footer {
+    margin-top: auto;
+}
+
+.product-card .card-footer {
+    background-color: transparent;
+    border-top: none;
+    padding-top: 0;
+}
+
+
+/* --- 7. SECTION STYLES --- */
+.content-section {
+    padding: 4rem 0;
+}
+
+.headline-glow {
+    font-family: 'Oswald', sans-serif;
+    color: var(--color-gold);
+    animation: neonPulse-gold 4s ease-in-out infinite alternate;
+}
+
+/* --- 8. MODALS --- */
+.modal-content {
+    background-color: var(--color-card-dark);
+    border: 1px solid var(--color-border-dark);
+    color: var(--color-text-dark);
+}
+
+.modal-header, .modal-footer {
+    background-color: var(--color-secondary-dark);
+    border-bottom-color: var(--color-border-dark);
+}
+
+.modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+#cartModal .list-group-item {
+    background-color: var(--color-card-dark) !important;
+    color: var(--color-text-dark) !important;
+    border-bottom: 1px solid var(--color-border-dark);
+}
+#cartModal .list-group-item:last-child {
+    border-bottom: none;
+}
+#cartModal .list-group-item .remove-from-cart {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+#cartModal #checkout-btn {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-text-light);
+}
+
+
+/* --- 9. PAGE-SPECIFIC STYLES --- */
+
+#estadisticas .badge {
+    background-color: var(--color-gold) !important;
+    color: var(--color-text-light) !important;
+}
+#estadisticas .list-group-item {
+    color: var(--color-text-dark) !important;
+    background-color: transparent !important;
+}
+
+.nav-tabs .nav-link {
+    color: #6c757d;
+    border: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s, text-shadow 0.2s;
+}
+.nav-tabs .nav-link.active, .nav-tabs .nav-link:hover {
+    color: var(--color-gold);
+    background: transparent;
+    border-bottom-color: var(--color-gold);
+}
+
+#dropzone {
+    border: 2px dashed #6c757d;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+#dropzone:hover {
+    border-color: var(--color-gold);
+    background-color: var(--color-border-dark);
+}
+
+#detalle-producto #product-image {
+    max-width: 400px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+
+
+.breadcrumb-item a {
+    color: var(--color-gold);
+    text-decoration: none;
+    transition: filter 0.2s;
+    font-weight: 600;
+}
+.breadcrumb-item a:hover {
+    filter: brightness(1.2);
+    text-decoration: underline;
+}
+.breadcrumb-item.active {
+    color: var(--color-text-dark);
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+
+.product-card .card-title.headline-glow {
+    color: var(--color-text-dark);
+    text-shadow: none;
+    animation: none;
+}
+
+/* --- 10. FLOATING WIDGETS --- */
+.theme-toggle-widget {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1050;
+}
+.theme-toggle-btn {
+    background-color: var(--color-gold);
+    color: var(--color-text-light);
+}
+
+/* --- 11. UTILITIES & ANIMATIONS --- */
+@keyframes neonPulse-gold {
+    from { text-shadow: 0 0 4px var(--color-gold-shadow), 0 0 8px var(--color-gold-shadow); }
+    to { text-shadow: 0 0 10px var(--color-gold-shadow), 0 0 20px var(--color-gold-shadow); }
+}
+
+.alert {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* --- 12. LIGHT MODE THEME --- */
+body.light-mode {
+    background-color: var(--color-primary-light);
+    color: var(--color-text-light);
+}
+body.light-mode .navbar {
+    background-color: var(--color-card-light) !important;
+    border-bottom-color: var(--color-border-light);
+}
+body.light-mode .navbar-brand,
+body.light-mode .nav-link {
+    color: var(--color-text-light) !important;
+}
+body.light-mode .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0,0,0,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+body.light-mode .card {
+    background-color: var(--color-card-light);
+    border-color: var(--color-border-light);
+}
+body.light-mode .card.bg-dark {
+    background-color: var(--color-card-light) !important;
+    border-color: var(--color-border-light) !important;
+}
+
+body.light-mode .card-img-top {
+    background-color: #fff;
+}
+
+body.light-mode .card p,
+body.light-mode .card .card-text,
+body.light-mode .card .small,
+body.light-mode .card .text-muted,
+body.light-mode .card h3,
+body.light-mode .card h5,
+body.light-mode .card h6,
+body.light-mode #estadisticas .list-group-item,
+body.light-mode .list-group-item {
+    color: var(--color-text-light) !important;
+    opacity: 1;
+}
+
+body.light-mode .card .text-warning {
+    color: var(--color-text-light) !important;
+}
+body.light-mode .card .text-warning.mb-3 {
+    color: var(--color-gold) !important;
+}
+body.light-mode .badge.bg-warning {
+    color: var(--color-text-light) !important;
+}
+body.light-mode .card.bg-dark.text-white .bi,
+body.light-mode .card.bg-dark.text-white h3,
+body.light-mode .card.bg-dark.text-white p {
+    color: var(--color-text-light) !important;
+}
+body.light-mode .card.bg-dark.text-white .bi.text-warning {
+    color: var(--color-gold) !important;
+}
+
+body.light-mode .nav-tabs .nav-link:hover {
+    color: var(--color-text-light) !important;
+    border-bottom-color: var(--color-text-light) !important;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+body.light-mode .nav-tabs .nav-link.active {
+    color: var(--color-text-light) !important;
+    border-bottom-color: var(--color-text-light) !important;
+}
+
+
+body.light-mode .modal-content {
+    background-color: var(--color-card-light);
+    color: var(--color-text-light);
+    border-color: var(--color-border-light);
+}
+
+body.light-mode .modal-header, body.light-mode .modal-footer {
+    background-color: var(--color-primary-light);
+    border-bottom-color: var(--color-border-light);
+}
+
+body.light-mode .modal-header .btn-close {
+    filter: none;
+}
+body.light-mode #cartModal .list-group-item {
+    background-color: var(--color-card-light) !important;
+    color: var(--color-text-light) !important;
+    border-bottom: 1px solid var(--color-border-light);
+}
+body.light-mode #cartModal .list-group-item:last-child {
+    border-bottom: none;
+}
+body.light-mode #cartModal .list-group-item .remove-from-cart {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+body.light-mode #cartModal #checkout-btn {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-text-light);
+}
+
+
+body.light-mode .form-control,
+body.light-mode .form-select {
+    background-color: var(--color-card-light);
+    color: var(--color-text-light);
+    border-color: var(--color-border-light);
+}
+body.light-mode .form-label {
+    color: var(--color-text-light);
+}
+
+body.light-mode .form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+body.light-mode input[type="date"]::-webkit-calendar-picker-indicator,
+body.light-mode input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: none;
+}
+
+body.light-mode input[type="number"]::-webkit-inner-spin-button,
+body.light-mode input[type="number"]::-webkit-outer-spin-button {
+    filter: none;
+    opacity: 1;
+}
+body.light-mode .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23212529' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+body.light-mode .form-select option {
+    color: var(--color-text-light);
+    background-color: var(--color-card-light);
+}
+
+
+body.light-mode .headline-glow {
+    color: var(--color-text-light);
+    text-shadow: none;
+    animation: none;
+}
+
+body.light-mode #detalle-producto h1.headline-glow {
+    color: var(--color-text-light) !important;
+    animation: neonPulse-gold 4s ease-in-out infinite alternate;
+}
+
+body.light-mode .product-card .headline-glow {
+    color: var(--color-text-light);
+    text-shadow: none;
+    animation: none;
+}
+
+body.light-mode .theme-toggle-btn {
+    background-color: var(--color-text-light);
+    color: var(--color-primary-light);
+}
+body.light-mode footer .container {
+    background-color: var(--color-primary-light) !important;
+}
+
+/* *** REGLA CORREGIDA PARA EL FOOTER EN MODO CLARO Y OSCURO *** */
+body:not(.light-mode) footer .container a,
+body:not(.light-mode) footer .container p {
+    color: var(--color-text-dark) !important;
+}
+body.light-mode footer .container a,
+body.light-mode footer .container p {
+    color: var(--color-text-light) !important;
+}
+
+
+body.light-mode .breadcrumb-item a {
+    color: var(--color-text-light);
+    font-weight: 600;
+}
+body.light-mode .breadcrumb-item.active {
+    color: var(--color-text-light);
+    text-shadow: none;
+    font-weight: 600;
+}
+
+
+/* --- 13. RESPONSIVE DESIGN --- */
+@media (max-width: 991.98px) {
+    body.light-mode .navbar-collapse {
+        background-color: var(--color-card-light);
+        border: 1px solid var(--color-border-light);
+        border-radius: 0.375rem;
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+    }
+    
+    #detalle-producto #product-image {
+        max-width: 100%;
+    }
+}
+
+.neon-text-animated {
+  font-family: 'Oswald', sans-serif;
+  color: #fff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #fff,
+    0 0 20px var(--color-gold),
+    0 0 30px var(--color-gold),
+    0 0 40px var(--color-gold),
+    0 0 55px var(--color-gold),
+    0 0 75px var(--color-gold);
+  animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow:
+      0 0 4px #fff,
+      0 0 11px #fff,
+      0 0 19px #fff,
+      0 0 40px var(--color-gold),
+      0 0 80px var(--color-gold),
+      0 0 90px var(--color-gold),
+      0 0 100px var(--color-gold),
+      0 0 150px var(--color-gold);
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+body.light-mode .text-yellow-light{
+    color: var(--color-gold) !important;
+}
+
+/* Restore glow for page headlines in light mode */
+body.light-mode #about .headline-glow,
+body.light-mode #servicios .headline-glow,
+body.light-mode #productos .headline-glow,
+body.light-mode #blog .headline-glow,
+body.light-mode #detalle-blog .headline-glow,
+body.light-mode #barberos .headline-glow,
+body.light-mode #contacto .headline-glow,
+body.light-mode #reserva .headline-glow,
+body.light-mode #estadisticas .headline-glow,
+body.light-mode #login .headline-glow {
+    animation: neonPulse-gold 4s ease-in-out infinite alternate;
+}

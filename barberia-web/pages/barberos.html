@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barberos | La Barbería de Maipú</title>
+    <link rel="icon" type="image/jpeg" href="../assets/img/logo.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/estilo.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body id="body">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../assets/img/logo.jpg" alt="Logo de La Barbería" width="50" class="d-inline-block me-2">
+                <span class="fs-4">La Barbería</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="nosotros.html">Quiénes Somos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="productos.html">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeria.html">Galería</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="barberos.html">Barberos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reservas.html">Reserva</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="estadisticas.html">Estadísticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">
+                            <i class="bi bi-person-circle"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="bi bi-cart"></i> (<span id="cart-count">0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="barberos" class="content-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-4 fw-bold headline-glow neon-gold mb-3">NUESTROS BARBEROS</h2>
+                    <p class="lead">Conoce al equipo de profesionales que hará que tu estilo se vea perfecto</p>
+                </div>
+
+                <div class="row mb-5">
+                    <div class="col-md-8 mx-auto">
+                        <div class="card border-0 shadow">
+                            <div class="card-body p-4">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="specialty-filter" aria-label="Filtrar por especialidad">
+                                            <option value="">Todas las especialidades</option>
+                                            <option value="fade">Fade y Degradados</option>
+                                            <option value="classic">Estilos Clásicos</option>
+                                            <option value="modern">Estilos Modernos</option>
+                                            <option value="beard">Barba y Bigote</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="experience-filter" aria-label="Filtrar por experiencia">
+                                            <option value="">Toda la experiencia</option>
+                                            <option value="junior">Junior (1-3 años)</option>
+                                            <option value="senior">Senior (4-7 años)</option>
+                                            <option value="master">Master (8+ años)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" id="search-barber" placeholder="Buscar barbero...">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4" id="barbers-container">
+                    <div class="col-lg-4 col-md-6" data-specialty="fade" data-experience="senior" data-name="Diego">
+                        <div class="card feature-card h-100 p-3">
+                             <img src="../assets/img/peluquero1.jpg" class="card-img-top" alt="Diego El Pulcro">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="fw-bold mb-0 headline-glow neon-gold">Diego "El Pulcro"</h5>
+                                    <span class="badge bg-warning text-dark">Senior</span>
+                                </div>
+                                <p class="text-muted mb-2">Edad: 29 años</p>
+                                <p class="small mb-3">Perfeccionista del desvanecido y perfilado milimétrico. Amante del hip hop clásico y especialista en fades de alta precisión.</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Especialidades:</h6>
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge bg-secondary">Fade Alto</span>
+                                    <span class="badge bg-secondary">Degradados</span>
+                                    <span class="badge bg-secondary">Perfilado</span>
+                                </div>
+
+                                <h6 class="fw-bold text-warning mb-2">Horarios:</h6>
+                                <p class="small mb-3">Lun-Vie: 9:00 - 18:00 | Sáb: 9:00 - 16:00</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Precio Base:</h6>
+                                <p class="fw-bold text-success fs-5">$15.000 CLP</p>
+
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a href="reservas.html" class="btn btn-warning custom-btn btn-sm">Reservar Cita</a>
+                                    <a href="galeria.html" class="btn btn-outline-warning btn-sm">Ver Portfolio</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-specialty="modern" data-experience="senior" data-name="Valentina">
+                        <div class="card feature-card h-100 p-3">
+                            <img src="../assets/img/peluquera1.jpg" class="card-img-top" alt="Valentina La Visionaria">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="fw-bold mb-0 headline-glow neon-gold">Valentina "La Visionaria"</h5>
+                                    <span class="badge bg-warning text-dark">Senior</span>
+                                </div>
+                                <p class="text-muted mb-2">Edad: 26 años</p>
+                                <p class="small mb-3">Especialista en estilos modernos y diseño de barba. Creatividad en cada detalle y pasión por las tendencias actuales.</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Especialidades:</h6>
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge bg-secondary">Estilos Modernos</span>
+                                    <span class="badge bg-secondary">Diseño de Barba</span>
+                                    <span class="badge bg-secondary">Coloración</span>
+                                </div>
+
+                                <h6 class="fw-bold text-warning mb-2">Horarios:</h6>
+                                <p class="small mb-3">Lun-Vie: 10:00 - 19:00 | Sáb: 10:00 - 17:00</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Precio Base:</h6>
+                                <p class="fw-bold text-success fs-5">$18.000 CLP</p>
+
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a href="reservas.html" class="btn btn-warning custom-btn btn-sm">Reservar Cita</a>
+                                    <a href="galeria.html" class="btn btn-outline-warning btn-sm">Ver Portfolio</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-specialty="classic" data-experience="master" data-name="Matias">
+                        <div class="card feature-card h-100 p-3">
+                            <img src="../assets/img/peluquero2.jpg" class="card-img-top" alt="Matías El Clásico">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="fw-bold mb-0 headline-glow neon-gold">Matías "El Clásico"</h5>
+                                    <span class="badge bg-danger text-white">Master</span>
+                                </div>
+                                <p class="text-muted mb-2">Edad: 33 años</p>
+                                <p class="small mb-3">Apasionado por lo tradicional con toque moderno. Afeitado clásico impecable y especialista en técnicas centenarias.</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Especialidades:</h6>
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge bg-secondary">Afeitado Clásico</span>
+                                    <span class="badge bg-secondary">Estilos Tradicionales</span>
+                                </div>
+
+                                <h6 class="fw-bold text-warning mb-2">Horarios:</h6>
+                                <p class="small mb-3">Lun-Vie: 8:00 - 17:00 | Sáb: 8:00 - 15:00</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Precio Base:</h6>
+                                <p class="fw-bold text-success fs-5">$22.000 CLP</p>
+
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a href="reservas.html" class="btn btn-warning custom-btn btn-sm">Reservar Cita</a>
+                                    <a href="galeria.html" class="btn btn-outline-warning btn-sm">Ver Portfolio</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-specialty="modern" data-experience="junior" data-name="Carlos">
+                        <div class="card feature-card h-100 p-3">
+                             <img src="../assets/img/peluquero3.jpg" class="card-img-top" alt="Carlos El Innovador">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="fw-bold mb-0 headline-glow neon-gold">Carlos "El Innovador"</h5>
+                                    <span class="badge bg-success text-white">Junior</span>
+                                </div>
+                                <p class="text-muted mb-2">Edad: 24 años</p>
+                                <p class="small mb-3">Joven talento especializado en estilos urbanos y tendencias de redes sociales. Siempre al día con las últimas modas.</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Especialidades:</h6>
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge bg-secondary">Estilos Urbanos</span>
+                                    <span class="badge bg-secondary">Fades Modernos</span>
+                                </div>
+
+                                <h6 class="fw-bold text-warning mb-2">Horarios:</h6>
+                                <p class="small mb-3">Lun-Vie: 12:00 - 21:00 | Sáb: 12:00 - 19:00</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Precio Base:</h6>
+                                <p class="fw-bold text-success fs-5">$12.000 CLP</p>
+
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a href="reservas.html" class="btn btn-warning custom-btn btn-sm">Reservar Cita</a>
+                                    <a href="galeria.html" class="btn btn-outline-warning btn-sm">Ver Portfolio</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-specialty="beard" data-experience="master" data-name="Macarena">
+                        <div class="card feature-card h-100 p-3">
+                             <img src="../assets/img/peluquera2.jpg" class="card-img-top" alt="Macarena La Artista">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="fw-bold mb-0 headline-glow neon-gold">Macarena "La Artista"</h5>
+                                    <span class="badge bg-danger text-white">Master</span>
+                                </div>
+                                <p class="text-muted mb-2">Edad: 35 años</p>
+                                <p class="small mb-3">Maestra del diseño de barba y bigote. Especialista en crear obras de arte facial únicas y personalizadas.</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Especialidades:</h6>
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge bg-secondary">Diseño de Barba</span>
+                                    <span class="badge bg-secondary">Bigotes Artísticos</span>
+                                </div>
+
+                                <h6 class="fw-bold text-warning mb-2">Horarios:</h6>
+                                <p class="small mb-3">Lun-Vie: 9:00 - 18:00 | Sáb: 9:00 - 16:00</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Precio Base:</h6>
+                                <p class="fw-bold text-success fs-5">$25.000 CLP</p>
+
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a href="reservas.html" class="btn btn-warning custom-btn btn-sm">Reservar Cita</a>
+                                    <a href="galeria.html" class="btn btn-outline-warning btn-sm">Ver Portfolio</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6" data-specialty="fade" data-experience="senior" data-name="Alejandra">
+                        <div class="card feature-card h-100 p-3">
+                            <img src="../assets/img/peluquera3.jpg" class="card-img-top" alt="Alejandra La Técnica">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="fw-bold mb-0 headline-glow neon-gold">Alejandra "La Técnica"</h5>
+                                    <span class="badge bg-warning text-dark">Senior</span>
+                                </div>
+                                <p class="text-muted mb-2">Edad: 28 años</p>
+                                <p class="small mb-3">Especialista en técnicas de precisión y geometría del cabello. Maestra de los cortes matemáticamente perfectos.</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Especialidades:</h6>
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge bg-secondary">Técnicas de Precisión</span>
+                                    <span class="badge bg-secondary">Cortes Clásicos</span>
+                                </div>
+
+                                <h6 class="fw-bold text-warning mb-2">Horarios:</h6>
+                                <p class="small mb-3">Lun-Vie: 10:00 - 19:00 | Sáb: 10:00 - 17:00</p>
+                                
+                                <h6 class="fw-bold text-warning mb-2">Precio Base:</h6>
+                                <p class="fw-bold text-success fs-5">$20.000 CLP</p>
+
+                                <div class="d-grid gap-2 mt-auto">
+                                    <a href="reservas.html" class="btn btn-warning custom-btn btn-sm">Reservar Cita</a>
+                                    <a href="galeria.html" class="btn btn-outline-warning btn-sm">Ver Portfolio</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-5">
+                    <div class="col-md-3">
+                        <div class="card text-center p-3">
+                             <i class="bi bi-people display-4 text-warning mb-3"></i>
+                             <h3 class="fw-bold">6</h3>
+                             <p class="text-muted mb-0">Barberos Profesionales</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center p-3">
+                            <i class="bi bi-award display-4 text-warning mb-3"></i>
+                            <h3 class="fw-bold">25+</h3>
+                            <p class="text-muted mb-0">Años de Experiencia</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center p-3">
+                            <i class="bi bi-heart display-4 text-warning mb-3"></i>
+                            <h3 class="fw-bold">1000+</h3>
+                            <p class="text-muted mb-0">Clientes Satisfechos</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center p-3">
+                            <i class="bi bi-star display-4 text-warning mb-3"></i>
+                            <h3 class="fw-bold">4.9</h3>
+                            <p class="text-muted mb-0">Calificación Promedio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="py-4">
+        <div class="container text-center rounded shadow-lg p-4">
+            <p class="mb-2">&copy; 2024 La Barbería de Maipú. Todos los derechos reservados.</p>
+            <p class="social-links-footer mb-0">Síguenos en:
+                <a href="#" class="mx-2"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="mx-2"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="mx-2"><i class="bi bi-twitter"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="cartModalLabel">Tu Carrito de Compras</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul id="cart-items" class="list-group list-group-flush mb-3">
+                    <li class="list-group-item bg-transparent text-center" id="empty-cart-message">El carrito está vacío.</li>
+                </ul>
+                <hr>
+                <p class="text-end fw-bold fs-5">Total: $<span id="cart-total">0</span></p>
+                <button id="checkout-btn" class="btn btn-success custom-btn w-100">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <div class="theme-toggle-widget">
+        <button id="theme-toggle" class="theme-toggle-btn btn shadow"><i class="bi bi-sun"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

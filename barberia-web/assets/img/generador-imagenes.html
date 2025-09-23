@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Imágenes - La Barbería</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        .image-container {
+            display: inline-block;
+            margin: 20px;
+            text-align: center;
+        }
+        .download-btn {
+            background: #ffc107;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .download-btn:hover {
+            background: #ffdb4d;
+        }
+        canvas {
+            border: 2px solid #333;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 Generador de Imágenes para La Barbería</h1>
+    <p>Genera imágenes personalizadas para cada barbero y sección</p>
+
+    <!-- Diego "El Pulcro" - Fade Specialist -->
+    <div class="image-container">
+        <h3>Diego "El Pulcro" - Especialista en Fades</h3>
+        <canvas id="diego-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('diego-canvas', 'diego-el-pulcro-fade-specialist.png')">
+            📥 Descargar Diego
+        </button>
+    </div>
+
+    <!-- Valentina "La Visionaria" - Modern Styles -->
+    <div class="image-container">
+        <h3>Valentina "La Visionaria" - Estilos Modernos</h3>
+        <canvas id="valentina-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('valentina-canvas', 'valentina-la-visionaria-modern-styles.png')">
+            📥 Descargar Valentina
+        </button>
+    </div>
+
+    <!-- Matías "El Clásico" - Traditional -->
+    <div class="image-container">
+        <h3>Matías "El Clásico" - Estilos Tradicionales</h3>
+        <canvas id="matias-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('matias-canvas', 'matias-el-clasico-traditional.png')">
+            📥 Descargar Matías
+        </button>
+    </div>
+
+    <!-- Carlos "El Innovador" - Urban -->
+    <div class="image-container">
+        <h3>Carlos "El Innovador" - Estilos Urbanos</h3>
+        <canvas id="carlos-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('carlos-canvas', 'carlos-el-innovador-urban.png')">
+            📥 Descargar Carlos
+        </button>
+    </div>
+
+    <!-- Roberto "El Artista" - Beard Specialist -->
+    <div class="image-container">
+        <h3>Roberto "El Artista" - Especialista en Barba</h3>
+        <canvas id="roberto-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('roberto-canvas', 'roberto-el-artista-beard-specialist.png')">
+            📥 Descargar Roberto
+        </button>
+    </div>
+
+    <!-- Alejandro "El Técnico" - Precision -->
+    <div class="image-container">
+        <h3>Alejandro "El Técnico" - Técnicas de Precisión</h3>
+        <canvas id="alejandro-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('alejandro-canvas', 'alejandro-el-tecnico-precision.png')">
+            📥 Descargar Alejandro
+        </button>
+    </div>
+
+    <!-- Imágenes de Servicios -->
+    <div class="image-container">
+        <h3>Servicios - Fade Alto</h3>
+        <canvas id="fade-alto-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('fade-alto-canvas', 'servicio-fade-alto.png')">
+            📥 Descargar Fade Alto
+        </button>
+    </div>
+
+    <div class="image-container">
+        <h3>Servicios - Pompadour</h3>
+        <canvas id="pompadour-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('pompadour-canvas', 'servicio-pompadour.png')">
+            📥 Descargar Pompadour
+        </button>
+    </div>
+
+    <div class="image-container">
+        <h3>Servicios - Barba Artística</h3>
+        <canvas id="barba-artistica-canvas" width="400" height="300"></canvas>
+        <br>
+        <button class="download-btn" onclick="downloadImage('barba-artistica-canvas', 'servicio-barba-artistica.png')">
+            📥 Descargar Barba Artística
+        </button>
+    </div>
+
+    <script>
+        // Función para descargar imágenes
+        function downloadImage(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        // Función para crear gradientes
+        function createGradient(ctx, x1, y1, x2, y2, colors) {
+            const gradient = ctx.createLinearGradient(x1, y1, x2, y2);
+            colors.forEach((color, index) => {
+                gradient.addColorStop(index / (colors.length - 1), color);
+            });
+            return gradient;
+        }
+
+        // Función para dibujar texto con sombra
+        function drawTextWithShadow(ctx, text, x, y, fontSize, color, shadowColor) {
+            ctx.font = `bold ${fontSize}px Arial`;
+            ctx.fillStyle = shadowColor;
+            ctx.fillText(text, x + 2, y + 2);
+            ctx.fillStyle = color;
+            ctx.fillText(text, x, y);
+        }
+
+        // Diego "El Pulcro" - Fade Specialist
+        function drawDiego() {
+            const canvas = document.getElementById('diego-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo degradado
+            const bgGradient = createGradient(ctx, 0, 0, 0, 300, ['#1a1a1a', '#2d2d2d', '#1a1a1a']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Elementos de fade
+            const fadeGradient = createGradient(ctx, 0, 0, 0, 300, ['#ffc107', '#ff8c00', '#ff6b35']);
+            ctx.fillStyle = fadeGradient;
+            ctx.fillRect(50, 50, 300, 200);
+            
+            // Líneas de precisión
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(50 + i * 60, 50);
+                ctx.lineTo(50 + i * 60, 250);
+                ctx.stroke();
+            }
+            
+            // Texto
+            drawTextWithShadow(ctx, 'DIEGO "EL PULCRO"', 200, 100, 24, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, 'ESPECIALISTA EN FADES', 200, 130, 18, '#ffc107', '#000000');
+            drawTextWithShadow(ctx, 'Precisión Milimétrica', 200, 160, 16, '#ffffff', '#000000');
+            
+            // Iconos de herramientas
+            ctx.fillStyle = '#ffc107';
+            ctx.fillRect(80, 200, 20, 20);
+            ctx.fillRect(300, 200, 20, 20);
+        }
+
+        // Valentina "La Visionaria" - Modern Styles
+        function drawValentina() {
+            const canvas = document.getElementById('valentina-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo moderno
+            const bgGradient = createGradient(ctx, 0, 0, 400, 300, ['#2c3e50', '#34495e', '#2c3e50']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Elementos modernos
+            ctx.fillStyle = '#e74c3c';
+            ctx.fillRect(30, 30, 340, 240);
+            
+            // Patrón geométrico
+            ctx.fillStyle = '#f39c12';
+            for (let i = 0; i < 8; i++) {
+                ctx.fillRect(50 + i * 40, 60, 20, 20);
+            }
+            
+            // Texto
+            drawTextWithShadow(ctx, 'VALENTINA', 200, 120, 28, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, '"LA VISIONARIA"', 200, 150, 20, '#f39c12', '#000000');
+            drawTextWithShadow(ctx, 'Estilos Modernos & Tendencias', 200, 180, 16, '#ffffff', '#000000');
+            
+            // Elementos de coloración
+            ctx.fillStyle = '#9b59b6';
+            ctx.fillRect(80, 220, 30, 30);
+            ctx.fillStyle = '#3498db';
+            ctx.fillRect(290, 220, 30, 30);
+        }
+
+        // Matías "El Clásico" - Traditional
+        function drawMatias() {
+            const canvas = document.getElementById('matias-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo clásico
+            const bgGradient = createGradient(ctx, 0, 0, 0, 300, ['#8B4513', '#A0522D', '#8B4513']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Elementos tradicionales
+            ctx.fillStyle = '#D2691E';
+            ctx.fillRect(40, 40, 320, 220);
+            
+            // Patrón clásico
+            ctx.strokeStyle = '#CD853F';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(60, 60, 280, 180);
+            
+            // Texto
+            drawTextWithShadow(ctx, 'MATÍAS', 200, 120, 28, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, '"EL CLÁSICO"', 200, 150, 20, '#D2691E', '#000000');
+            drawTextWithShadow(ctx, 'Técnicas Centenarias', 200, 180, 16, '#ffffff', '#000000');
+            
+            // Elementos de afeitado
+            ctx.fillStyle = '#C0C0C0';
+            ctx.fillRect(100, 200, 40, 40);
+            ctx.fillRect(260, 200, 40, 40);
+        }
+
+        // Carlos "El Innovador" - Urban
+        function drawCarlos() {
+            const canvas = document.getElementById('carlos-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo urbano
+            const bgGradient = createGradient(ctx, 0, 0, 400, 300, ['#1e3a8a', '#3b82f6', '#1e3a8a']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Elementos urbanos
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(20, 20, 360, 260);
+            
+            // Patrón urbano
+            ctx.fillStyle = '#10b981';
+            for (let i = 0; i < 6; i++) {
+                ctx.fillRect(50 + i * 50, 80, 30, 30);
+            }
+            
+            // Texto
+            drawTextWithShadow(ctx, 'CARLOS', 200, 130, 28, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, '"EL INNOVADOR"', 200, 160, 20, '#f59e0b', '#000000');
+            drawTextWithShadow(ctx, 'Estilos Urbanos & Social', 200, 190, 16, '#ffffff', '#000000');
+            
+            // Elementos de redes sociales
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(90, 210, 35, 35);
+            ctx.fillStyle = '#8b5cf6';
+            ctx.fillRect(275, 210, 35, 35);
+        }
+
+        // Roberto "El Artista" - Beard Specialist
+        function drawRoberto() {
+            const canvas = document.getElementById('roberto-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo artístico
+            const bgGradient = createGradient(ctx, 0, 0, 400, 300, ['#581c87', '#7c3aed', '#581c87']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Elementos artísticos
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(30, 30, 340, 240);
+            
+            // Patrón artístico
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(200, 150, 80, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Texto
+            drawTextWithShadow(ctx, 'ROBERTO', 200, 120, 28, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, '"EL ARTISTA"', 200, 150, 20, '#fbbf24', '#000000');
+            drawTextWithShadow(ctx, 'Diseño de Barba & Bigote', 200, 180, 16, '#ffffff', '#000000');
+            
+            // Elementos de barba
+            ctx.fillStyle = '#92400e';
+            ctx.fillRect(120, 200, 40, 40);
+            ctx.fillRect(240, 200, 40, 40);
+        }
+
+        // Alejandro "El Técnico" - Precision
+        function drawAlejandro() {
+            const canvas = document.getElementById('alejandro-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo técnico
+            const bgGradient = createGradient(ctx, 0, 0, 400, 300, ['#374151', '#4b5563', '#374151']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Elementos técnicos
+            ctx.fillStyle = '#10b981';
+            ctx.fillRect(25, 25, 350, 250);
+            
+            // Patrón técnico
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 4; i++) {
+                ctx.strokeRect(50 + i * 80, 60, 60, 60);
+            }
+            
+            // Texto
+            drawTextWithShadow(ctx, 'ALEJANDRO', 200, 120, 28, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, '"EL TÉCNICO"', 200, 150, 20, '#10b981', '#000000');
+            drawTextWithShadow(ctx, 'Técnicas de Precisión', 200, 180, 16, '#ffffff', '#000000');
+            
+            // Elementos de precisión
+            ctx.fillStyle = '#3b82f6';
+            ctx.fillRect(100, 210, 35, 35);
+            ctx.fillRect(265, 210, 35, 35);
+        }
+
+        // Servicios - Fade Alto
+        function drawFadeAlto() {
+            const canvas = document.getElementById('fade-alto-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo
+            const bgGradient = createGradient(ctx, 0, 0, 0, 300, ['#1f2937', '#374151', '#1f2937']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Fade
+            const fadeGradient = createGradient(ctx, 0, 0, 0, 300, ['#ffffff', '#d1d5db', '#9ca3af', '#6b7280']);
+            ctx.fillStyle = fadeGradient;
+            ctx.fillRect(100, 50, 200, 200);
+            
+            // Texto
+            drawTextWithShadow(ctx, 'FADE ALTO', 200, 100, 32, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, 'Especialidad de Diego', 200, 140, 18, '#fbbf24', '#000000');
+            drawTextWithShadow(ctx, 'Precisión Milimétrica', 200, 170, 16, '#ffffff', '#000000');
+            
+            // Líneas de precisión
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 3;
+            for (let i = 0; i < 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(120 + i * 60, 50);
+                ctx.lineTo(120 + i * 60, 250);
+                ctx.stroke();
+            }
+        }
+
+        // Servicios - Pompadour
+        function drawPompadour() {
+            const canvas = document.getElementById('pompadour-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo
+            const bgGradient = createGradient(ctx, 0, 0, 0, 300, ['#7c2d12', '#92400e', '#7c2d12']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Pompadour
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.ellipse(200, 150, 80, 60, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Texto
+            drawTextWithShadow(ctx, 'POMPADOUR', 200, 100, 32, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, 'Especialidad de Matías', 200, 140, 18, '#fbbf24', '#000000');
+            drawTextWithShadow(ctx, 'Clásico & Elegante', 200, 170, 16, '#ffffff', '#000000');
+            
+            // Elementos clásicos
+            ctx.fillStyle = '#d97706';
+            ctx.fillRect(150, 200, 30, 30);
+            ctx.fillRect(220, 200, 30, 30);
+        }
+
+        // Servicios - Barba Artística
+        function drawBarbaArtistica() {
+            const canvas = document.getElementById('barba-artistica-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo
+            const bgGradient = createGradient(ctx, 0, 0, 0, 300, ['#581c87', '#7c3aed', '#581c87']);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, 400, 300);
+            
+            // Barba artística
+            ctx.fillStyle = '#92400e';
+            ctx.beginPath();
+            ctx.ellipse(200, 180, 100, 60, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Texto
+            drawTextWithShadow(ctx, 'BARBA ARTÍSTICA', 200, 100, 28, '#ffffff', '#000000');
+            drawTextWithShadow(ctx, 'Especialidad de Roberto', 200, 140, 18, '#fbbf24', '#000000');
+            drawTextWithShadow(ctx, 'Obras de Arte Facial', 200, 170, 16, '#ffffff', '#000000');
+            
+            // Elementos artísticos
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(120, 220, 40, 40);
+            ctx.fillRect(240, 220, 40, 40);
+        }
+
+        // Inicializar todas las imágenes
+        window.onload = function() {
+            drawDiego();
+            drawValentina();
+            drawMatias();
+            drawCarlos();
+            drawRoberto();
+            drawAlejandro();
+            drawFadeAlto();
+            drawPompadour();
+            drawBarbaArtistica();
+        };
+    </script>
+</body>
+</html>
+

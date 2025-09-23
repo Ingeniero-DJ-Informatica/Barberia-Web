@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto | La Barbería de Maipú</title>
+    <link rel="icon" type="image/jpeg" href="../assets/img/logo.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/estilo.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body id="body">
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../assets/img/logo.jpg" alt="Logo de La Barbería" width="50" class="d-inline-block me-2">
+                <span class="fs-4">La Barbería</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="barberos.html">Barberos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reservas.html">Reserva</a></li>
+                    <li class="nav-item"><a class="nav-link" href="estadisticas.html">Estadísticas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-person-circle"></i> Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal"><i class="bi bi-cart"></i> (<span id="cart-count">0</span>)</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="detalle-producto" class="content-section py-5">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+                        <li class="breadcrumb-item"><a href="productos.html">Productos</a></li>
+                        <li id="breadcrumb-product-name" class="breadcrumb-item active" aria-current="page">Cargando...</li>
+                    </ol>
+                </nav>
+
+                <div class="row g-5">
+                    <div class="col-lg-6">
+                        <img id="product-image" src="" class="img-fluid rounded shadow-lg" alt="Cargando producto...">
+                    </div>
+
+                    <div class="col-lg-6">
+                        <h1 id="product-name" class="display-5 fw-bold headline-glow">Cargando...</h1>
+                        <p id="product-price" class="fs-4 text-warning fw-bold my-3"></p>
+                        <p id="product-description" class="lead"></p>
+                        
+                        <div class="d-flex align-items-center mt-4">
+                            <label for="quantity" class="form-label me-3">Cantidad:</label>
+                            <input type="number" id="quantity" class="form-control" value="1" min="1" style="width: 80px;">
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button id="add-to-cart-detail" class="btn btn-warning btn-lg custom-btn add-to-cart" data-name="" data-price="">
+                                <i class="bi bi-cart-plus me-2"></i>Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="py-4">
+        <div class="container text-center rounded shadow-lg p-4">
+            <p class="mb-2">&copy; 2024 La Barbería de Maipú. Todos los derechos reservados.</p>
+            <p class="social-links-footer mb-0">Síguenos en:
+                <a href="#" class="mx-2"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="mx-2"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="mx-2"><i class="bi bi-twitter"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="cartModalLabel">Tu Carrito de Compras</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="cart-items" class="list-group list-group-flush mb-3">
+                        <li class="list-group-item bg-transparent text-center" id="empty-cart-message">El carrito está vacío.</li>
+                    </ul>
+                    <hr>
+                    <p class="text-end fw-bold fs-5">Total: $<span id="cart-total">0</span></p>
+                    <button class="btn btn-success custom-btn w-100">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="theme-toggle-widget">
+        <button id="theme-toggle" class="theme-toggle-btn btn shadow"><i class="bi bi-sun"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/script.js"></script> </body>
+</html>

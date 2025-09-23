@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes Somos | La Barbería de Maipú</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/estilo.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../assets/img/logo.jpg" alt="Logo de La Barbería" width="50" class="d-inline-block me-2">
+                <span class="fs-4">La Barbería</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="nosotros.html">Quiénes Somos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="productos.html">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeria.html">Galería</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="blogs.html">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="barberos.html">Barberos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reservas.html">Reserva</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="estadisticas.html">Estadísticas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">
+                            <i class="bi bi-person-circle"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="bi bi-cart"></i> (<span id="cart-count">0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="about" class="content-section py-5">
+            <div class="container">
+                <h2 class="text-center mb-5 display-4 fw-bold headline-glow">Nuestra Historia y Misión</h2>
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <img src="../assets/img/somos.jpg" class="img-fluid rounded shadow-lg" alt="Imagen interior de la barbería">
+                    </div>
+                    <div class="col-md-6">
+                        <p class="lead">
+                            En La Barbería de Maipú, no solo cortamos cabello, construimos experiencias. Fundada en el corazón de Maipú en 2015, nuestra misión siempre ha sido combinar el arte tradicional de la barbería con las técnicas más modernas.
+                        </p>
+                        <p>
+                            Desde el primer día, hemos buscado crear un espacio donde cada cliente se sienta bienvenido y salga con un estilo que refleje su personalidad. Nuestros barberos, maestros en su oficio, se dedican a la perfección en cada corte, afeitado y arreglo de barba, utilizando solo productos de la más alta calidad.
+                        </p>
+                        <h3 class="mt-4">Nuestros Valores</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill me-2 text-warning"></i>Excelencia: Nos esforzamos por la perfección en cada servicio.</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill me-2 text-warning"></i>Comunidad: Somos más que una barbería; somos un punto de encuentro.</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill me-2 text-warning"></i>Innovación: Siempre estamos al día con las últimas tendencias y técnicas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-white py-4">
+        <div class="container text-center bg-dark rounded shadow-lg p-4">
+            <p class="mb-2">&copy; 2024 La Barbería de Maipú. Todos los derechos reservados.</p>
+            <p class="social-links-footer mb-0">Síguenos en:
+                <a href="#" class="text-white mx-2"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-white mx-2"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-white mx-2"><i class="bi bi-twitter"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="cartModalLabel">Tu Carrito de Compras</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul id="cart-items" class="list-group list-group-flush mb-3">
+                    <li class="list-group-item bg-transparent text-center" id="empty-cart-message">El carrito está vacío.</li>
+                </ul>
+                <hr>
+                <p class="text-end fw-bold fs-5">Total: $<span id="cart-total">0</span></p>
+                <button id="checkout-btn" class="btn btn-success custom-btn w-100">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="theme-toggle-widget">
+        <button id="theme-toggle" class="theme-toggle-btn btn shadow"><i class="bi bi-sun"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

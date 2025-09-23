@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería | La Barbería de Maipú</title>
+    <link rel="icon" type="image/png" href="../assets/img/logo.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/estilo.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../assets/img/logo.jpg" alt="Logo de La Barbería" width="50" class="d-inline-block me-2">
+                <span class="fs-4">La Barbería</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="galeria.html">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blogs.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="barberos.html">Barberos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reservas.html">Reserva</a></li>
+                    <li class="nav-item"><a class="nav-link" href="estadisticas.html">Estadísticas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-person-circle"></i> Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal"><i class="bi bi-cart"></i> (<span id="cart-count">0</span>)</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="galeria" class="content-section py-5">
+            <div class="container">
+                <h2 class="text-center mb-5 display-4 fw-bold headline-glow">Nuestros Trabajos</h2>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+                    
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="../assets/img/imagen20.jpg" class="card-img-top" alt="Trabajo de barbería 1">
+                            <div class="card-body text-center">
+                                <h6 class="card-title fw-bold">Máquina sobre Peine</h6>
+                                <p class="card-text small">Técnica de precisión para un degradado "taper fade" suave y conectado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="../assets/img/imagen23.jpg" class="card-img-top" alt="Trabajo de barbería 2">
+                            <div class="card-body text-center">
+                                <h6 class="card-title fw-bold">Perfilado de Barba</h6>
+                                <p class="card-text small">Creando líneas nítidas con trimmer para un contorno de barba impecable.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card h-100">
+                           <img src="../assets/img/imagen22.jpg" class="card-img-top" alt="Trabajo de barbería 3">
+                           <div class="card-body text-center">
+                                <h6 class="card-title fw-bold">Acabado a Navaja</h6>
+                                <p class="card-text small">El toque final en el cuello para una línea de corte ultra limpia y duradera.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="../assets/img/imagen21.jpg" class="card-img-top" alt="Trabajo de barbería 4">
+                            <div class="card-body text-center">
+                                <h6 class="card-title fw-bold">Estilizado con Secador</h6>
+                                <p class="card-text small">Usando cepillo y secador para dar volumen y forma a un pompadour clásico.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="../assets/img/imagen19.jpg" class="card-img-top" alt="Trabajo de barbería 5">
+                            <div class="card-body text-center">
+                                <h6 class="card-title fw-bold">Toalla Caliente Pre-Afeitado</h6>
+                                <p class="card-text small">Un paso esencial para relajar la piel y ablandar el vello antes del afeitado.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="../assets/img/tijeras.jpg" class="card-img-top" alt="Trabajo de barbería 6">
+                            <div class="card-body text-center">
+                                <h6 class="card-title fw-bold">Tijera sobre Peine</h6>
+                                <p class="card-text small">Técnica clásica para texturizar y controlar el largo con la máxima precisión.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-white py-4">
+        <div class="container text-center bg-dark rounded shadow-lg p-4">
+            <p class="mb-2">&copy; 2024 La Barbería de Maipú. Todos los derechos reservados.</p>
+            <p class="social-links-footer mb-0">Síguenos en:
+                <a href="#" class="text-white mx-2"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-white mx-2"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-white mx-2"><i class="bi bi-twitter"></i></a>
+            </p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="cartModalLabel">Tu Carrito de Compras</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="cart-items" class="list-group list-group-flush mb-3">
+                        <li class="list-group-item bg-transparent text-center" id="empty-cart-message">El carrito está vacío.</li>
+                    </ul>
+                    <hr>
+                    <p class="text-end fw-bold fs-5">Total: $<span id="cart-total">0</span></p>
+                    <button id="checkout-btn" class="btn btn-success custom-btn w-100">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="theme-toggle-widget">
+        <button id="theme-toggle" class="theme-toggle-btn btn shadow"><i class="bi bi-sun"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>
